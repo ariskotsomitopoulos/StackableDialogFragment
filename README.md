@@ -36,12 +36,24 @@ How to use it
 	}
 ```
 
-**Step 3**  Now you can simple create your own fragment that extends *StackableDialogFragment*. Override *getLayoutId()* with your fragment's layout and you are done.
-```
-class SampleDialogFragment : StackableDialogFragment(){
+**Step 3** Create a fragment that extends `StackableDialogFragment`. This example uses a layout called `sample_dialog_fragment` with a `TextView` whose ID is `titleTextView`.
+
+```kotlin
+import android.os.Bundle
+import android.view.View
+import android.widget.TextView
+import aris.kots.stackabledialogfragment.StackableDialogFragment
+
+class SampleDialogFragment : StackableDialogFragment() {
 
     companion object {
-        fun newInstance() = SampleDialogFragment()
+        private const val ARG_SAMPLE = "arg_sample"
+
+        fun newInstance(displayText: String) = SampleDialogFragment().apply {
+            arguments = Bundle().apply {
+                putString(ARG_SAMPLE, displayText)
+            }
+        }
     }
 
     override fun getLayoutId(): Int = R.layout.sample_dialog_fragment
@@ -50,13 +62,15 @@ class SampleDialogFragment : StackableDialogFragment(){
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        titleTextView.text = arguments?.getString(ARG_SAMPLE)
+        view.findViewById<TextView>(R.id.titleTextView).text = arguments?.getString(ARG_SAMPLE)
     }
 }
 ```
-**Step 4**  You can now use your custom dialog fragment like:
-```
-SampleDialogFragment.newInstance().show(supportFragmentManager,null)
+
+**Step 4** Show the dialog from an activity.
+
+```kotlin
+SampleDialogFragment.newInstance("Hello!").show(supportFragmentManager, null)
 ```
 
 Useful Methods
